@@ -1,0 +1,16 @@
+[
+    {
+        "id": "11",
+        "name": "tv",
+        "category": "electronics",
+        "quantity": 5,
+        "price": 50000.0
+    },
+    {
+        "id": "22",
+        "name": "hair dryer",
+        "category": "cosmetics / electronics",
+        "quantity": 10,
+        "price": 5000.0
+    }
+]
