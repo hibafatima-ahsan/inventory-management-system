@@ -170,7 +170,41 @@ def low_stock():
 
     if not found:
         print("No Low Stock Products")
+def update_price():
+    products = load_products()
 
+    if not products:
+        print("\nNo Products Available.\n")
+        return
+
+    product_id = input("Enter Product ID to Update Price: ")
+
+    for product in products:
+        if product["id"] == product_id:
+
+            print(f"\nCurrent Price: ${product['price']}")
+
+            while True:
+                try:
+                    new_price = float(input("Enter New Price: $"))
+
+                    if new_price <= 0:
+                        print("Price must be greater than 0.")
+                        continue
+
+                    break
+
+                except ValueError:
+                    print("Invalid price! Please enter a number.")
+
+            product["price"] = new_price
+
+            save_products(products)
+
+            print("\nPrice Updated Successfully!\n")
+            return
+
+    print("\nProduct Not Found!\n")
 
 # ----------------------------
 # Menu
@@ -187,7 +221,8 @@ def menu():
         print("5. Delete Product")
         print("6. Inventory Value")
         print("7. Low Stock Alert")
-        print("8. Exit")
+        print("8. Update Product Price")
+        print("9. Exit")
 
         choice = input("Enter Choice: ")
 
@@ -213,6 +248,9 @@ def menu():
             low_stock()
 
         elif choice == "8":
+            update_price()
+
+        elif choice == "9":
             print("Thank You!")
             break
 
